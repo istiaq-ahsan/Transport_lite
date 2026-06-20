@@ -3,54 +3,48 @@ package com.practice.transport_20.model;
 import java.time.LocalDateTime;
 
 public class BusModel {
+
     private Long id;
     private String busNumber;
     private String routeName;
     private String driverName;
     private String driverPhone;
-
     private int capacity;
     private int availableSeats;
-
     private String currentLocation;
     private String schedule;
     private String semester;
     private String status;
-
-    // TEACHER | STAFF | MALE | FEMALE
-    private String busType;
-
+    private String busType; // MALE | FEMALE
+    private String busFor;  // STUDENT | STAFF | TEACHER
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    public BusModel(){}
+    // CONSTRUCTORS =================
+    public BusModel() {
+    }
 
-    public BusModel(Long id, String busNumber, String routeName,
-                    String driverName, String driverPhone,
-                    int capacity, int availableSeats,
-                    String currentLocation,
-                    String schedule, String semester,
-                    String status, String busType) {
-
+    public BusModel(Long id, String busNumber, String routeName, String driverName, String driverPhone,
+            int capacity, int availableSeats, String currentLocation, String schedule, String semester,
+            String status, String busType, String busFor) {
         this.id = id;
         this.busNumber = busNumber;
         this.routeName = routeName;
         this.driverName = driverName;
         this.driverPhone = driverPhone;
-
         this.capacity = capacity;
         this.availableSeats = availableSeats;
-
         this.currentLocation = currentLocation;
         this.schedule = schedule;
         this.semester = semester;
         this.status = status;
         this.busType = busType;
-
+        this.busFor = busFor;
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
     }
 
+    // GETTERS & SETTERS =================
     public Long getId() {
         return id;
     }
@@ -147,6 +141,14 @@ public class BusModel {
         this.busType = busType;
     }
 
+    public String getBusFor() {
+        return busFor;
+    }
+
+    public void setBusFor(String busFor) {
+        this.busFor = busFor;
+    }
+
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
@@ -163,4 +165,19 @@ public class BusModel {
         this.updatedAt = updatedAt;
     }
 
+    // toString =================
+    @Override
+    public String toString() {
+        return "Bus{" +
+                "id=" + id +
+                ", busNumber='" + busNumber + '\'' +
+                ", routeName='" + routeName + '\'' +
+                ", busType='" + busType + '\'' +
+                ", busFor='" + busFor + '\'' +
+                ", schedule='" + schedule + '\'' +
+                ", availableSeats=" + availableSeats +
+                ", currentLocation='" + currentLocation + '\'' +
+                '}';
+    }
 }
+
